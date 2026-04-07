@@ -1,0 +1,18 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Node modules
+node_modules/
+
+# Next.js build files
+.next/
+out/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
