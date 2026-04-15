@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+backend/datasets/
+backend/models/
+backend/training/
+backend/reports/
+*.pdf
+*.csv

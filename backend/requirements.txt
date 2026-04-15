@@ -1,0 +1,9 @@
+fastapi
+mangum
+uvicorn
+
+pdfminer.six
+
+
+pydantic
+python-multipart
