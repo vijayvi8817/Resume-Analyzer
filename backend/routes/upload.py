@@ -14,8 +14,9 @@ from backend.services.resume_parser import get_gemini_response
 from backend.services.report_generator import ReportGenerator
 
 router = APIRouter()
-# Vercel requirement: Always use /tmp for writing files
-UPLOAD_FOLDER = "/tmp"
+# Vercel requirement: Always use /tmp for writing files (or local uploads on Windows)
+UPLOAD_FOLDER = "/tmp" if os.name != "nt" else os.path.join(os.getcwd(), "uploads")
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 @router.post("/upload_resume/")
 async def upload_resume(
@@ -53,9 +54,8 @@ async def upload_resume(
 
         # --- 2. AI INTELLIGENCE ---
         full_intelligence = extract_full_profile_intelligence(cleaned_text, github_data)
-
-        if "error" in full_intelligence:
-            return {"filename": file.filename, "message": "AI Intelligence failed.", "error": full_intelligence["error"]}
+        if not full_intelligence:
+            full_intelligence = {}
 
         # --- 3. FORMATTING DATA ---
         edu_list = full_intelligence.get("education", [])

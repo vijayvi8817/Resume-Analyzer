@@ -3,10 +3,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from backend.routes import upload, analysis, resume
 # Import the service that handles the AI logic
-from backend.services.ai_resume_service import generate_latex_bullets
-from mangum import Mangum # Add this line
 app = FastAPI()
-handler = Mangum(app)
+
+try:
+    from mangum import Mangum
+    handler = Mangum(app)
+except ImportError:
+    handler = None
 
 # --- 1. Configure CORS ---
 app.add_middleware(
